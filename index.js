@@ -405,4 +405,12 @@ client.on('interactionCreate', async (interaction) => {
   }
 });
 
+// ... todo o resto do seu código ...
+
 client.login(process.env.TOKEN).catch(console.error);
+
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('Bot online');
+}).listen(process.env.PORT || 3000);
