@@ -405,7 +405,13 @@ client.on('interactionCreate', async (interaction) => {
   }
 });
 
-// ... todo o resto do seu código ...
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Bot online');
+}).listen(process.env.PORT || 3000, () => {
+  console.log('Servidor HTTP aberto na porta', process.env.PORT || 3000);
+});
 
 client.on('debug', (info) => console.log('[DEBUG]', info));
 client.on('error', (err) => console.error('[CLIENT ERROR]', err));
