@@ -407,10 +407,16 @@ client.on('interactionCreate', async (interaction) => {
 
 // ... todo o resto do seu código ...
 
-client.login(process.env.TOKEN).catch(console.error);
+console.log('1. Arquivo carregou');
+console.log('2. Tem TOKEN?', Boolean(process.env.TOKEN));
 
-const http = require('http');
-http.createServer((req, res) => {
-  res.writeHead(200);
-  res.end('Bot online');
-}).listen(process.env.PORT || 3000);
+client.login(process.env.TOKEN)
+  .then(() => console.log('3. Login enviado com sucesso'))
+  .catch((err) => console.error('ERRO NO LOGIN:', err));
+
+process.on('unhandledRejection', (err) => {
+  console.error('Erro não tratado (Promise):', err);
+});
+process.on('uncaughtException', (err) => {
+  console.error('Erro não tratado (Exception):', err);
+});
